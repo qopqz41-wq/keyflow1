@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111312">
+    <meta name="description" content="Tez yozish, aniqlik va reaksiya mashqlari. O‘z natijangizni kuzating.">
+    <title>Keyflow — yozish va reaksiya mashqi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="site-header">
+            <a class="brand" href="index.html" aria-label="Keyflow bosh sahifasi">
+                <span class="brand-mark">k</span><span>keyflow<span class="brand-dot">.</span></span>
+            </a>
+            <nav class="header-links" aria-label="Asosiy havolalar">
+                <a href="../index.html">TECHNO do‘koniga qaytish</a>
+                <a href="#how-to">Qanday ishlaydi?</a>
+            </nav>
+            <div class="header-chip"><span class="live-dot"></span> BRAUZERDA ISHLAYDI</div>
+        </header>
+
+        <main>
+            <section class="intro">
+                <p class="eyebrow">MASHQ QIL. O‘S. TAKRORLA.</p>
+                <h1>Tezlik — bu <span>mashq.</span></h1>
+                <p class="intro-copy">Yozish tezligingni oshir, xatolarni kamaytir va reaksiyangni sinab ko‘r.</p>
+            </section>
+
+            <section class="practice-card" aria-label="Yozish mashqi">
+                <div class="mode-bar" role="tablist" aria-label="Mashq rejimini tanlang">
+                    <button class="mode-button active" type="button" role="tab" aria-selected="true" data-mode="time">Vaqt</button>
+                    <button class="mode-button" type="button" role="tab" aria-selected="false" data-mode="words">So‘zlar</button>
+                    <button class="mode-button" type="button" role="tab" aria-selected="false" data-mode="precision">Aniqlik</button>
+                    <button class="mode-button reaction-mode-button" type="button" role="tab" aria-selected="false" data-mode="reaction">Reaksiya</button>
+                    <span class="mode-hint"><kbd>tab</kbd> qayta boshlash</span>
+                </div>
+
+                <div class="settings-bar" id="typing-settings">
+                    <div class="option-group" id="time-options" aria-label="Mashq davomiyligi">
+                        <span class="option-label">VAQT</span>
+                        <button class="option-button" type="button" data-seconds="15">15</button>
+                        <button class="option-button active" type="button" data-seconds="30">30</button>
+                        <button class="option-button" type="button" data-seconds="60">60</button>
+                        <span class="option-unit">soniya</span>
+                    </div>
+                    <div class="option-group" id="word-options" aria-label="So‘zlar soni" hidden>
+                        <span class="option-label">SO‘ZLAR</span>
+                        <button class="option-button" type="button" data-words="10">10</button>
+                        <button class="option-button active" type="button" data-words="25">25</button>
+                        <button class="option-button" type="button" data-words="50">50</button>
+                    </div>
+                    <button class="restart-button" id="restart-button" type="button" title="Qayta boshlash (Tab)">
+                        <span aria-hidden="true">↻</span> Qayta boshlash
+                    </button>
+                </div>
+
+                <div class="typing-panel" id="typing-panel">
+                    <div class="stats-row" aria-live="polite">
+                        <div class="stat"><span class="stat-label">VAQT</span><strong id="timer-value">30</strong><small>soniya</small></div>
+                        <div class="stat"><span class="stat-label">TEZLIK</span><strong id="wpm-value">0</strong><small>so‘z/daq</small></div>
+                        <div class="stat"><span class="stat-label">ANIQLIK</span><strong id="accuracy-value">100%</strong><small id="errors-value">0 xato</small></div>
+                        <div class="stat personal-best"><span class="stat-label">REKORD</span><strong id="best-value">—</strong><small>so‘z/daq</small></div>
+                    </div>
+
+                    <div class="text-stage" id="text-stage">
+                        <div class="typing-text" id="typing-text" aria-hidden="true"></div>
+                        <textarea class="typing-capture" id="typing-input" aria-label="Matnni shu yerga yozing" autocomplete="off" autocapitalize="off" spellcheck="false" rows="1"></textarea>
+                        <div class="stage-prompt" id="stage-prompt">Boshlash uchun shu yerga bosing va yozishni boshlang</div>
+                    </div>
+
+                    <div class="progress-track" aria-label="Mashq bajarilishi"><span id="progress-value"></span></div>
+                    <div class="result-bar" id="result-bar" role="status" hidden></div>
+                </div>
+
+                <div class="reaction-panel" id="reaction-panel" hidden>
+                    <div class="reaction-stats">
+                        <div class="stat"><span class="stat-label">OXIRGI URINISH</span><strong id="reaction-last">—</strong><small>millisekund</small></div>
+                        <div class="stat"><span class="stat-label">ENG YAXSHI</span><strong id="reaction-best">—</strong><small>millisekund</small></div>
+                        <div class="stat"><span class="stat-label">URINISHLAR</span><strong id="reaction-count">0</strong><small>jami</small></div>
+                    </div>
+                    <button class="reaction-pad" id="reaction-pad" type="button" data-state="idle">
+                        <span class="reaction-symbol" id="reaction-symbol">◎</span>
+                        <strong id="reaction-message">Tayyor bo‘lsang, boshlashni bos</strong>
+                        <small id="reaction-hint">Yashil rang chiqqanda tezda bos. Shoshilma!</small>
+                    </button>
+                    <p class="reaction-note">Sinov boshlangach, yashil signalni kut. Erta bossang, urinish bekor bo‘ladi.</p>
+                </div>
+
+                <div class="card-footer" id="typing-footer">
+                    <span><kbd>tab</kbd> yangi test</span>
+                    <span><kbd>esc</kbd> fokusni olish</span>
+                    <span class="footer-note">Natijalar faqat shu qurilmada saqlanadi</span>
+                </div>
+                <div class="card-footer reaction-footer" id="reaction-footer" hidden>
+                    <span><kbd>space</kbd> signalga javob berish</span>
+                    <span class="footer-note">Ekran vaqti millisekundlarda o‘lchanadi</span>
+                </div>
+            </section>
+
+            <section class="tips" id="how-to">
+                <div class="tip-card"><span class="tip-number">01</span><div><h2>Barqaror yoz</h2><p>Avval aniqlikni top. Tezlik mashq bilan o‘zi ortadi.</p></div></div>
+                <div class="tip-card"><span class="tip-number">02</span><div><h2>Qisqa mashq qil</h2><p>15 soniyalik sprintlar diqqatni jamlashga yordam beradi.</p></div></div>
+                <div class="tip-card"><span class="tip-number">03</span><div><h2>Reaksiyani kut</h2><p>Yashil signalni ko‘rmaguncha tugmani bosma.</p></div></div>
+            </section>
+        </main>
+
+        <footer class="site-footer"><span>KEYFLOW<span class="brand-dot">.</span></span><span>Har bir tugma — kichik yutuq.</span></footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
